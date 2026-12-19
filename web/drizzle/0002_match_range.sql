@@ -1,0 +1,2 @@
+ALTER TABLE "ballot_matches" DROP CONSTRAINT "ballot_matches_match_range";--> statement-breakpoint
+ALTER TABLE "ballot_matches" ADD CONSTRAINT "ballot_matches_match_range" CHECK ("ballot_matches"."match" >= 1);

@@ -1,0 +1,14 @@
+/bench/runs/
+/bench/out/
+.env*
+!.env.example
+/run.json
+/public/media/
+.vercel/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+/.claude/skills/
+/skills-lock.json
+.neon
+.DS_Store

@@ -1,0 +1,1 @@
+ZergBench: two AI video edits of the same prompt. Vote for the stronger cut.

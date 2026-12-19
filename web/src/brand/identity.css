@@ -1,0 +1,89 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f6ff;
+  --fg: #0a134c;
+  --accent: #243bfa;
+  --spot: #192edd;
+  --on: #fff;
+  --ink0: #0c1156;
+  --ink1: #2e3df0;
+  --ink2: #a8b6ff;
+  --ink3: #fffefa;
+  --sub: color-mix(in srgb, var(--fg) 76%, var(--bg));
+  --line: color-mix(in srgb, var(--fg) 25%, transparent);
+  --paper: color-mix(in srgb, var(--bg) 95%, var(--fg));
+  --edge: color-mix(in srgb, var(--accent) 45%, transparent);
+  --display: var(--font-space), sans-serif;
+  font-family: var(--display);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #120e24;
+  --fg: #f8f5ff;
+  --accent: #d8ff52;
+  --spot: #daff63;
+  --on: #171027;
+  --ink0: #130923;
+  --ink1: #6444bd;
+  --ink2: #c3a1ff;
+  --ink3: #fff4ff;
+  --night: 1;
+}
+[data-theme='dark'] .logo-openai {
+  filter: invert(1);
+}
+.brand {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  color: var(--spot);
+}
+.brand i,
+.brand canvas {
+  width: 100%;
+  height: 100%;
+}
+.brand i {
+  background: currentColor;
+  mask: url(/icon.svg) center / contain no-repeat;
+}
+.brand canvas:not([hidden]) {
+  display: block;
+  opacity: 0.72;
+  transition: opacity 0.24s;
+}
+.brand:hover canvas {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand i {
+    transition: transform 0.34s cubic-bezier(0.23, 0.85, 0.32, 1.4);
+  }
+  .brand:hover i {
+    transform: translate(1px, -1px) scale(1.08);
+  }
+  .brand:active i {
+    transform: scale(0.92);
+  }
+}
+#theme,
+.repository {
+  width: 40px;
+  height: 40px;
+}
+#theme:hover,
+.repository:hover {
+  color: var(--spot);
+}
+.repository i {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url(/marks/github.svg) center / contain no-repeat;
+}
+@media (max-width: 760px) {
+  .brand {
+    width: 42px;
+    height: 42px;
+  }
+}

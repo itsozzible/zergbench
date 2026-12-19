@@ -1,0 +1,14 @@
+[project]
+name = "zergbench-bench"
+version = "0.1.0"
+description = "Benchmark scaffolding, validation, and packaging tools for ZergBench."
+requires-python = ">=3.9"
+
+[tool.ruff]
+include = ["tools/**/*.py", "tests/**/*.py"]
+target-version = "py39"
+required-version = ">=0.17"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]

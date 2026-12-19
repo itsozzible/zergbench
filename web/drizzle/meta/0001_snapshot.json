@@ -1,0 +1,371 @@
+{
+  "id": "624efb02-d25e-4526-807c-779e32fd3acd",
+  "prevId": "b284f822-22dc-4ca1-8464-30505b4619c2",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.ballot_matches": {
+      "name": "ballot_matches",
+      "schema": "",
+      "columns": {
+        "ballot_id": {
+          "name": "ballot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "match": {
+          "name": "match",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "swapped": {
+          "name": "swapped",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "ballot_matches_ballot_id_ballots_id_fk": {
+          "name": "ballot_matches_ballot_id_ballots_id_fk",
+          "tableFrom": "ballot_matches",
+          "tableTo": "ballots",
+          "columnsFrom": [
+            "ballot_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "ballot_matches_ballot_id_match_pk": {
+          "name": "ballot_matches_ballot_id_match_pk",
+          "columns": [
+            "ballot_id",
+            "match"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "ballot_matches_order_key": {
+          "name": "ballot_matches_order_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "ballot_id",
+            "match",
+            "swapped"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "ballot_matches_match_range": {
+          "name": "ballot_matches_match_range",
+          "value": "\"ballot_matches\".\"match\" between 1 and 12"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.ballots": {
+      "name": "ballots",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "token_hash": {
+          "name": "token_hash",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "run_id": {
+          "name": "run_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "run_version": {
+          "name": "run_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ip_hash": {
+          "name": "ip_hash",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "verified_at": {
+          "name": "verified_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "flags": {
+          "name": "flags",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
+        },
+        "flagged": {
+          "name": "flagged",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "generated": {
+            "as": "cardinality(flags) > 0",
+            "type": "stored"
+          }
+        }
+      },
+      "indexes": {
+        "ballots_ip_hash_created_at_idx": {
+          "name": "ballots_ip_hash_created_at_idx",
+          "columns": [
+            {
+              "expression": "ip_hash",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "ballots_run_clean_idx": {
+          "name": "ballots_run_clean_idx",
+          "columns": [
+            {
+              "expression": "run_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "run_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "not \"ballots\".\"flagged\"",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ballots_token_hash_unique": {
+          "name": "ballots_token_hash_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "token_hash"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "ballots_token_hash_length": {
+          "name": "ballots_token_hash_length",
+          "value": "octet_length(\"ballots\".\"token_hash\") = 32"
+        },
+        "ballots_ip_hash_length": {
+          "name": "ballots_ip_hash_length",
+          "value": "\"ballots\".\"ip_hash\" is null or octet_length(\"ballots\".\"ip_hash\") = 32"
+        },
+        "ballots_completed_after_created": {
+          "name": "ballots_completed_after_created",
+          "value": "\"ballots\".\"completed_at\" is null or \"ballots\".\"completed_at\" >= \"ballots\".\"created_at\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.votes": {
+      "name": "votes",
+      "schema": "",
+      "columns": {
+        "ballot_id": {
+          "name": "ballot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "match": {
+          "name": "match",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "swapped": {
+          "name": "swapped",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pick": {
+          "name": "pick",
+          "type": "vote_pick",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "winner": {
+          "name": "winner",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "elapsed_ms": {
+          "name": "elapsed_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "watched_a_ms": {
+          "name": "watched_a_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "watched_b_ms": {
+          "name": "watched_b_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "flags": {
+          "name": "flags",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
+        },
+        "flagged": {
+          "name": "flagged",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "generated": {
+            "as": "cardinality(flags) > 0",
+            "type": "stored"
+          }
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "votes_ballot_match_order_fkey": {
+          "name": "votes_ballot_match_order_fkey",
+          "tableFrom": "votes",
+          "tableTo": "ballot_matches",
+          "columnsFrom": [
+            "ballot_id",
+            "match",
+            "swapped"
+          ],
+          "columnsTo": [
+            "ballot_id",
+            "match",
+            "swapped"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "votes_ballot_id_match_pk": {
+          "name": "votes_ballot_id_match_pk",
+          "columns": [
+            "ballot_id",
+            "match"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "votes_winner_matches_pick": {
+          "name": "votes_winner_matches_pick",
+          "value": "\"votes\".\"winner\" is not distinct from (case \"votes\".\"pick\"\n        when 'A' then (case when \"votes\".\"swapped\" then 1 else 0 end)\n        when 'B' then (case when \"votes\".\"swapped\" then 0 else 1 end)\n      end)"
+        },
+        "votes_elapsed_nonnegative": {
+          "name": "votes_elapsed_nonnegative",
+          "value": "\"votes\".\"elapsed_ms\" >= 0"
+        },
+        "votes_watched_a_range": {
+          "name": "votes_watched_a_range",
+          "value": "\"votes\".\"watched_a_ms\" is null or \"votes\".\"watched_a_ms\" between 0 and 3600000"
+        },
+        "votes_watched_b_range": {
+          "name": "votes_watched_b_range",
+          "value": "\"votes\".\"watched_b_ms\" is null or \"votes\".\"watched_b_ms\" between 0 and 3600000"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.vote_pick": {
+      "name": "vote_pick",
+      "schema": "public",
+      "values": [
+        "A",
+        "B",
+        "both_mid"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

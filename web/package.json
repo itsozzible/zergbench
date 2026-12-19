@@ -1,0 +1,51 @@
+{
+  "name": "zergbench-web",
+  "version": "0.1.0",
+  "description": "ZergBench web application: a blind A/B arena for AI video edits.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 4173",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --import ./tests/setup.ts --conditions=react-server --test 'tests/unit/**/*.test.ts' && node --import ./tests/setup.ts --test 'tests/client/**/*.test.ts'",
+    "test:db": "node --import ./tests/setup.ts --conditions=react-server --test --test-concurrency=1 'tests/db/**/*.test.ts'",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "check:leaks": "node scripts/check-leaks.ts",
+    "verify": "npm run check && npm run test:db && npm run build && npm run check:leaks",
+    "db:up": "docker compose up --detach --wait",
+    "db:down": "docker compose down",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.ts"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.6.1",
+    "drizzle-orm": "^0.45.4",
+    "next": "^16.5.3",
+    "postgres": "^3.4.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.76.0"
+  }
+}

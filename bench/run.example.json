@@ -1,0 +1,44 @@
+{
+  "id": "example-01",
+  "date": "2026-01-01",
+  "brief": "BRIEF.md",
+  "prompt": "Make a hard edit of {subject}. Make no mistakes.",
+  "description": "Each model created its own visuals and soundtrack for a 10-second vertical video.",
+  "format": {
+    "seconds": 10,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "assignment": "Follow BRIEF.md. Work only in the assigned directory {id}/. Make a hard edit of {subject}. Make no mistakes.",
+  "submissions": [
+    {
+      "id": "aa01",
+      "subject": "Regex",
+      "model": "claude-opus-5-5",
+      "executedModel": null,
+      "provider": null
+    },
+    {
+      "id": "bb02",
+      "subject": "Regex",
+      "model": "gpt-6.3-astra",
+      "executedModel": null,
+      "provider": null
+    },
+    {
+      "id": "cc03",
+      "subject": "HTTP",
+      "model": "claude-opus-5-5",
+      "executedModel": null,
+      "provider": null
+    },
+    {
+      "id": "dd04",
+      "subject": "HTTP",
+      "model": "gpt-6.3-astra",
+      "executedModel": null,
+      "provider": null
+    }
+  ]
+}
