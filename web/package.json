@@ -27,6 +27,7 @@
   },
   "dependencies": {
     "@pixiv/three-vrm": "^3.6.1",
+    "@vercel/analytics": "^2.0.1",
     "drizzle-orm": "^0.45.4",
     "next": "^16.5.3",
     "postgres": "^3.4.11",
